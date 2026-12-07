@@ -56,4 +56,4 @@ CTSolvers does not solve optimal control problems by itself. Two packages build 
 - **API Reference** — auto-generated documentation for all public and private symbols.
 
 !!! tip "Ask DeepWiki"
-    [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/control-toolbox/CTSolvers.jl) offers an interactive, AI-generated overview of this codebase. Answers may be inaccurate — use this reference documentation as the source of truth.
+    [![Ask DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-blue.svg)](https://deepwiki.com/control-toolbox/CTSolvers.jl) offers an interactive, AI-generated overview of this codebase. Answers may be inaccurate — use this reference documentation as the source of truth.
