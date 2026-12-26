@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### 📦 Dependencies
+
+- **ExaModels 0.15, MadNLP 0.11, MadNLPGPU 0.11 and CUDSS 1 are supported** alongside the versions
+  already allowed.
+
+### ✅ Compatibility
+
+- **No breaking changes**: bounds are extended, none is removed. See [BREAKING.md](BREAKING.md).
+
 ## [0.7.1] - 2026-11-26
 
 ### ✨ New Features
