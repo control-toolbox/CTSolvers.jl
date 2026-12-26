@@ -92,7 +92,8 @@ Each concrete solver implements this method; it is called by
 | --- | --- | --- |
 | `Ipopt` | `∇F + Jᵀy − zL + zU = 0`, `F` as written | negate everything for a maximisation |
 | `Uno` | `∇F + Jᵀy + zL + zU = 0`, `F` as written | negate `zL`, then everything for a maximisation |
-| `MadNLP`, `MadNCL` | rows as written, bounds of the minimisation | negate `y` for a maximisation |
+| `MadNLP`, `MadNCL`, with MadNLP 0.10 | rows as written, bounds of the minimisation | negate `y` for a maximisation |
+| `MadNLP`, `MadNCL`, with MadNLP ≥ 0.11 | `∇F + Jᵀy − zL + zU = 0`, `F` as written | negate everything for a maximisation |
 | `Knitro` | `∇F + Jᵀλᶜ + λᵇ = 0`, `F` as written; NLPModelsKnitro sets `zL = max(λᵇ, 0)`, `zU = -min(λᵇ, 0)` | swap `zL` and `zU` for a minimisation, negate `y` for a maximisation |
 
 # Arguments
@@ -147,23 +148,8 @@ function reference_multipliers!(
     return nothing
 end
 
-# MadNLP 0.10: for a maximisation the rows are those of F as written (`unpack_y!` applies
-# the sign of the objective) but the bounds are those of the minimisation (`unpack_z!`
-# does not).
-function reference_multipliers!(
-    ::MadNLP, y::AbstractVector, ::AbstractVector, ::AbstractVector, minimize::Bool
-)
-    minimize || (y .= .-y)
-    return nothing
-end
-
-# MadNCL 0.2 returns the multipliers of its inner MadNLP solve.
-function reference_multipliers!(
-    ::MadNCL, y::AbstractVector, ::AbstractVector, ::AbstractVector, minimize::Bool
-)
-    minimize || (y .= .-y)
-    return nothing
-end
+# MadNLP and MadNCL: the convention depends on the version of MadNLP, so their methods are in
+# the extensions CTSolversMadNLP and CTSolversMadNCL.
 
 # Knitro (not tested: needs a license). From its manual, ∇F + Jᵀλᶜ + λᵇ = 0 with F as
 # written, λ ≥ 0 on an active upper side and λ ≤ 0 on an active lower side, so λᵇ = zU − zL

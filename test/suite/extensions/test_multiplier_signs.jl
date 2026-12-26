@@ -62,7 +62,9 @@ end
 # Reference → native. `s = ±1` is the sense; see `Solvers.reference_multipliers!`.
 native_as_written(y, zL, zU, s) = (s * y, s * zL, s * zU)               # Ipopt
 native_uno(y, zL, zU, s) = (s * y, -s * zL, s * zU)                     # Uno (B)
-native_rows_only(y, zL, zU, s) = (s * y, zL, zU)                        # MadNLP, MadNCL
+native_rows_only(y, zL, zU, s) = (s * y, zL, zU)                        # MadNLP 0.10
+# MadNLP and MadNCL: the bounds follow the sense too since MadNLP 0.11
+const native_madnlp = pkgversion(MadNLP) >= v"0.11" ? native_as_written : native_rows_only
 
 function raw_madncl(nlp)
     solver = MadNCL.NCLSolver(
@@ -87,14 +89,14 @@ const SOLVERS = [
         Solvers.MadNLP(; tol=TOL),
         Solvers.MadNLP(; tol=TOL, multipliers=:native),
         nlp -> CTSolversMadNLP.solve_with_madnlp(nlp; print_level=MadNLP.ERROR, tol=TOL),
-        native_rows_only,
+        native_madnlp,
     ),
     SolverCase(
         "MadNCL $(pkgversion(MadNCL))",
         Solvers.MadNCL(; tol=TOL),
         Solvers.MadNCL(; tol=TOL, multipliers=:native),
         raw_madncl,
-        native_rows_only,
+        native_madnlp,
     ),
     SolverCase(
         "Uno (UnoSolver $(pkgversion(UnoSolver)))",

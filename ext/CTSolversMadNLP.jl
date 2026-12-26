@@ -559,6 +559,23 @@ function CommonSolve.solve(
     return mult === :native ? stats : _normalize_multipliers!(stats, solver, nlp)
 end
 
+# For a maximisation, the rows are those of F as written (`unpack_y!` applies the sign of the
+# objective). The bounds are those of the minimisation with MadNLP 0.10, and those of F as
+# written since MadNLP 0.11, where `unpack_z!` applies the sign as well.
+const _BOUNDS_AS_WRITTEN = pkgversion(MadNLP) >= v"0.11"
+
+function Solvers.reference_multipliers!(
+    ::Solvers.MadNLP, y::AbstractVector, zL::AbstractVector, zU::AbstractVector, minimize::Bool
+)
+    minimize && return nothing
+    y .= .-y
+    if _BOUNDS_AS_WRITTEN
+        zL .= .-zL
+        zU .= .-zU
+    end
+    return nothing
+end
+
 # Multipliers in the convention of CTSolvers (see `Solvers.normalize_multipliers!`).
 function _normalize_multipliers!(stats, solver, nlp::NLPModels.AbstractNLPModel)
     return Solvers.normalize_multipliers!(

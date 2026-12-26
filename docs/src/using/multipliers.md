@@ -108,13 +108,14 @@ CTSolvers applies [`Solvers.normalize_multipliers!`](@ref) at the end of each `s
 calls [`Solvers.reference_multipliers!`](@ref), one method per solver, then makes the
 multiplier of every one-sided lower row nonnegative. The native conventions, measured by
 the tests of CTSolvers on every way of writing the problem above (NLPModelsIpopt 0.11,
-MadNLP 0.10, MadNCL 0.2, UnoSolver 0.3):
+MadNLP 0.10 and 0.11, MadNCL 0.2, UnoSolver 0.3):
 
 | Solver | Stationarity (`min`) | `max F` | Change applied |
 | :--- | :--- | :--- | :--- |
 | Ipopt | `∇F + Jᵀy − zL + zU = 0` | multipliers of `F` as written: all change sign | negate everything for `max` |
 | Uno | `∇F + Jᵀy + zL + zU = 0` (`zL ≤ 0`) | as written: all change sign | negate `zL`; negate everything for `max` |
-| MadNLP, MadNCL | `∇F + Jᵀy − zL + zU = 0` | rows as written, bounds of the minimisation | negate `y` for `max` |
+| MadNLP, MadNCL, with MadNLP 0.10 | `∇F + Jᵀy − zL + zU = 0` | rows as written, bounds of the minimisation | negate `y` for `max` |
+| MadNLP, MadNCL, with MadNLP ≥ 0.11 | `∇F + Jᵀy − zL + zU = 0` | as written: all change sign | negate everything for `max` |
 | Knitro | `∇F + Jᵀλᶜ + λᵇ = 0`, `F` as written | as written | swap `zL` and `zU` for `min`; negate `y` for `max` |
 
 !!! warning "Knitro is not tested"

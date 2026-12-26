@@ -12,7 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### 📦 Dependencies
 
 - **ExaModels 0.15, MadNLP 0.11, MadNLPGPU 0.11 and CUDSS 1 are supported** alongside the versions
-  already allowed.
+  already allowed. For a maximisation, MadNLP 0.11 returns the multipliers of the bounds with the
+  sign of the objective as written, which MadNLP 0.10 did not: `Solvers.reference_multipliers!`
+  follows the version of MadNLP, so the multipliers returned by CTSolvers do not change.
 
 ### ✅ Compatibility
 
