@@ -5,6 +5,8 @@ using CTBase: Exceptions
 using CTBase: Strategies
 using CTBase: Options
 using CTSolvers: Solvers
+using MadNLP: MadNLP      # the methods for MadNLP and MadNCL are in their extensions
+using MadNCL: MadNCL
 
 const VERBOSE = isdefined(Main, :TestData) ? Main.TestData.VERBOSE : true
 const SHOWTIMING = isdefined(Main, :TestData) ? Main.TestData.SHOWTIMING : true
@@ -57,8 +59,9 @@ function native(::Solvers.Uno, minimize::Bool)
     return s * Y_REF, -s * ZL_REF, s * ZU_REF
 end
 function native(::Union{Solvers.MadNLP,Solvers.MadNCL}, minimize::Bool)
-    s = minimize ? 1.0 : -1.0                      # rows flip, bounds do not
-    return s * Y_REF, copy(ZL_REF), copy(ZU_REF)
+    s = minimize ? 1.0 : -1.0                      # rows flip, bounds since MadNLP 0.11 only
+    sb = pkgversion(MadNLP) >= v"0.11" ? s : 1.0
+    return s * Y_REF, sb * ZL_REF, sb * ZU_REF
 end
 function native(::Solvers.Knitro, minimize::Bool)
     # λᵇ = zU − zL (F as written); NLPModelsKnitro: zL = max(λᵇ, 0), zU = -min(λᵇ, 0).
