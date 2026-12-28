@@ -5,6 +5,10 @@ and provides migration guides for users upgrading between versions.
 
 ---
 
+## Non-breaking note (Unreleased)
+
+- ExaModels 0.15, MadNLP 0.11, MadNLPGPU 0.11 and CUDSS 1 are allowed alongside the previous versions. The multipliers returned by CTSolvers keep the same convention with MadNLP 0.10 and 0.11. **No breaking change**; no migration required.
+
 ## Non-breaking note (0.7.1)
 
 - **`DOCP.ocp_solution` restricted to a built DOCP**
