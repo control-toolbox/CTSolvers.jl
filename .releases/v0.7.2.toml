@@ -1,0 +1,62 @@
+# The request of the release of CTSolvers v0.7.2, for the release workflow of CTActions.
+# Written by `release.jl facts`, completed by the agent after the human's validation, checked
+# by `release.jl request` and again by the workflow. The proposal is in .releases/v0.7.2.md.
+
+[release]
+package = "CTSolvers"
+version = "0.7.2"
+kind = "stable"
+mode = "autonomous"            # supervised or autonomous: the human's choice
+requested_by = "jbcaillau"    # the GitHub login of the person who validated the proposal
+reference = "0.7.1"
+base = "2450cedbc1612ddf3f2b45cb1a5cb667d9e6c3c1"
+
+[versions]
+ct_agents = "v0.5.0"
+ct_conventions = "v0.15.0"
+ctactions = "605712f"
+
+[facts]
+expected_version = "0.7.2"
+breaking = false
+feature = false
+rel4 = true
+rel7 = 7
+jump = "none"
+labels = ["run breakage", "run ci github-runner", "run ci kkt-runner", "run documentation", "documentation push preview"]
+
+[[review]]
+id = "pr-360"
+what = "#360 docs: fix the broken DeepWiki badge — touches docs; not cited in the changelog since `v0.7.1`"
+verdict = "not-user-facing"   # covered, added, not-user-facing
+note = "a badge of the README and of the home page of the documentation"
+
+[[review]]
+id = "pr-368"
+what = "#368 Support ExaModels 0.15 and MadNLP 0.11 — touches Project.toml, docs, ext, src; not cited in the changelog since `v0.7.1`"
+verdict = "covered"   # covered, added, not-user-facing
+note = "in `[Unreleased]`, under Dependencies"
+
+[[review]]
+id = "compat-CUDSS"
+what = "`[compat]` of `CUDSS`: `0.7, 0.8` → `0.7, 0.8, 1`"
+verdict = "covered"   # covered, added, not-user-facing
+note = "in `[Unreleased]`, under Dependencies"
+
+[[review]]
+id = "compat-ExaModels"
+what = "`[compat]` of `ExaModels`: `0.12` → `0.12, 0.15`"
+verdict = "covered"   # covered, added, not-user-facing
+note = "in `[Unreleased]`, under Dependencies"
+
+[[review]]
+id = "compat-MadNLP"
+what = "`[compat]` of `MadNLP`: `0.10` → `0.10, 0.11`"
+verdict = "covered"   # covered, added, not-user-facing
+note = "in `[Unreleased]`, under Dependencies"
+
+[[review]]
+id = "compat-MadNLPGPU"
+what = "`[compat]` of `MadNLPGPU`: `0.10` → `0.10, 0.11`"
+verdict = "covered"   # covered, added, not-user-facing
+note = "in `[Unreleased]`, under Dependencies"
