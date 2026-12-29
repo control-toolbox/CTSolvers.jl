@@ -442,7 +442,11 @@ end
 const _BOUNDS_AS_WRITTEN = pkgversion(MadNLP) >= v"0.11"
 
 function Solvers.reference_multipliers!(
-    ::Solvers.MadNCL, y::AbstractVector, zL::AbstractVector, zU::AbstractVector, minimize::Bool
+    ::Solvers.MadNCL,
+    y::AbstractVector,
+    zL::AbstractVector,
+    zU::AbstractVector,
+    minimize::Bool,
 )
     minimize && return nothing
     y .= .-y
